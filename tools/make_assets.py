@@ -106,19 +106,19 @@ def mane(rng, n, w, h, base, rise, spread, grad, mask=None, amp=(14, 40)):
     return "".join(out)
 
 
-def mao(height=238):
-    """Mao, the real Live2D model (a render of her in tools/mao-full.webp), bobbing gently, with sparkles."""
+def mao(height=340):
+    """Mao, the real Live2D model (a render of her in tools/mao-full.webp: hat to hips). Like on the website she stands in the
+    corner with the rest of her off the edge, and breathes a little."""
     raw = (Path(__file__).resolve().parent / "mao-full.webp").read_bytes()
-    w, h = 277, 480  # pixel size of the render
+    w, h = 475, 560  # pixel size of the render
     width = round(height * w / h)
     uri = base64.b64encode(raw).decode()
     return f"""<g>
-  <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
-  <ellipse cx="0" cy="{height - 6}" rx="{width * 0.42:.0f}" ry="6" fill="#05061c" opacity=".35"/>
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="4.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
   <image href="data:image/webp;base64,{uri}" x="{-width / 2:.0f}" y="0" width="{width}" height="{height}"/>
   <g fill="#fff4c4">
-    <path d="M{width * 0.5 + 14:.0f} 38 l2.2 5.6 5.6 2.2 -5.6 2.2 -2.2 5.6 -2.2 -5.6 -5.6 -2.2 5.6 -2.2z"><animate attributeName="opacity" values=".15;1;.15" dur="2.4s" repeatCount="indefinite"/></path>
-    <path d="M{-width * 0.5 - 16:.0f} 96 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="{CYAN}"><animate attributeName="opacity" values="1;.15;1" dur="3.1s" repeatCount="indefinite"/></path>
+    <path d="M{width * 0.5 - 4:.0f} 30 l2.2 5.6 5.6 2.2 -5.6 2.2 -2.2 5.6 -2.2 -5.6 -5.6 -2.2 5.6 -2.2z"><animate attributeName="opacity" values=".15;1;.15" dur="2.4s" repeatCount="indefinite"/></path>
+    <path d="M{-width * 0.5 + 2:.0f} 120 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="{CYAN}"><animate attributeName="opacity" values="1;.15;1" dur="3.1s" repeatCount="indefinite"/></path>
   </g>
 </g>"""
 
@@ -195,7 +195,7 @@ def mao_bubble():
     lines = ["hi! I'm Mao.", "apprentice witch.", "I live in your browser.", "everything here is free.", "throw me on the website!"]
     size = 18
     widest = max(len(s) for s in lines) * size * 0.5 + 32
-    return bubble(lines, 1050 - widest, 30, 3 * len(lines), size=size, tail_side="right")
+    return bubble(lines, 982 - widest, 62, 3 * len(lines), size=size, tail_side="right")
 
 
 def banner():
@@ -231,7 +231,7 @@ def banner():
   <text x="76" y="58" font-family="{MONO}" font-size="15" letter-spacing="1" fill="{MUTED}">a witch in your browser <tspan fill="{PEACH}">✦</tspan> game companions <tspan fill="{PEACH}">✦</tspan> chess coaches <tspan fill="{PEACH}">✦</tspan> free &amp; open</text>
   <text x="70" y="160" font-family="{SERIF}" font-size="112" letter-spacing="-3" fill="url(#word)">Alystria</text>
   <text x="76" y="208" font-family="{SERIF}" font-size="30" fill="{INK}">AI characters with <tspan font-style="italic" fill="{PEACH}">presence.</tspan></text>
-  <g transform="translate(1148 6)">{mao(240)}</g>
+  <g transform="translate(1138 6)">{mao(340)}</g>
   {mao_bubble()}
 </g>
 <rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="25.5" fill="none" stroke="#bccdff" stroke-opacity=".16" stroke-width="1.5"/>
