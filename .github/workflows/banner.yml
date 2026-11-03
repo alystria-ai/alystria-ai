@@ -1,9 +1,10 @@
 # Refreshes the contribution count badge (assets/badge-contributions.svg).
+# Runs weekly (Sundays), on a manual run, and when the artwork or this file changes.
 name: Refresh banner
 
 on:
   schedule:
-    - cron: "17 3 * * *" # daily
+    - cron: "17 3 * * 0" # weekly, Sundays at 03:17 UTC
   workflow_dispatch:
   push:
     branches: [main]

@@ -11,15 +11,21 @@ import os
 import random
 import subprocess
 import urllib.request
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mao_art  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
 OUT.mkdir(exist_ok=True)
 LOGIN = "alystria-ai"
 STATS = OUT / "stats.json"
 
-CYAN, BLUE, VIOLET, PINK, PEACH = "#6fe7ff", "#6aa8ff", "#a77bff", "#ff7ad9", "#f3b9a6"
-INK, MUTED = "#eef1ff", "#a7b2d9"
+CYAN, BLUE, VIOLET, PINK, PEACH = "#55b6ff", "#7cc0ff", "#a584ff", "#ff5cc8", "#ffb15e"
+MINT = "#46e6a8"
+INK, MUTED = "#fff6ec", "#c6c9ee"
+PANEL = "#141858"
 SERIF = "Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif"
 SANS = "'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif"
 MONO = "'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace"
@@ -46,9 +52,9 @@ def iris_gradient(gid, width, dur, direction=1):
     return (
         f'<linearGradient id="{gid}" x1="0" y1="0" x2="{width}" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat">'
         f'<animateTransform attributeName="gradientTransform" type="translate" values="0 0;{direction * width} 0" dur="{dur}s" repeatCount="indefinite"/>'
-        f'<stop offset="0" stop-color="{CYAN}"/><stop offset=".25" stop-color="{BLUE}"/>'
-        f'<stop offset=".5" stop-color="{VIOLET}"/><stop offset=".75" stop-color="{PINK}"/>'
-        f'<stop offset="1" stop-color="{CYAN}"/></linearGradient>'
+        f'<stop offset="0" stop-color="{PEACH}"/><stop offset=".22" stop-color="#ff7fa8"/>'
+        f'<stop offset=".45" stop-color="{VIOLET}"/><stop offset=".68" stop-color="{CYAN}"/>'
+        f'<stop offset=".86" stop-color="{MINT}"/><stop offset="1" stop-color="{PEACH}"/></linearGradient>'
     )
 
 
@@ -103,33 +109,15 @@ def mane(rng, n, w, h, base, rise, spread, grad, mask=None, amp=(14, 40)):
     return "".join(out)
 
 
-def lys(uid, scale=1.0):
-    """Lys, the Alystria mascot: blinks and bobs. Centred on (0,0)."""
-    blink = 'values="5.4;5.4;.5;5.4;5.4" keyTimes="0;.9;.93;.96;1" dur="4.6s" repeatCount="indefinite"'
-    glint = 'values="1;1;0;1;1" keyTimes="0;.9;.93;.96;1" dur="4.6s" repeatCount="indefinite"'
+def mao(uid, scale=1.0):
+    """Mao, the Alystria mascot: bobs, blinks, sparkles. Centred on her face (0,0)."""
     return f"""<g transform="scale({scale})">
-  <defs>
-    <radialGradient id="{uid}b" cx=".4" cy=".34" r=".72" fx=".3" fy=".24">
-      <stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#d4f8ff"/><stop offset=".6" stop-color="#8ec5ff"/>
-      <stop offset=".84" stop-color="#ad8cff"/><stop offset="1" stop-color="#ff8ad8"/>
-    </radialGradient>
-    <linearGradient id="{uid}h" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f6f0ff"/><stop offset="1" stop-color="#9fe9ff"/></linearGradient>
-    <linearGradient id="{uid}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CYAN}"/><stop offset=".5" stop-color="{VIOLET}"/><stop offset="1" stop-color="{PINK}"/></linearGradient>
-    <filter id="{uid}g" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
-  </defs>
-  <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -6;0 0" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
-  <circle r="30" fill="{CYAN}" opacity=".45" filter="url(#{uid}g)"/>
-  <path d="M2 -24 L9 -46 L13 -22 Z" fill="url(#{uid}h)"/>
-  <path d="M4.5 -32 l6 -1.5 M6 -38 l4.6 -1.2" stroke="#9fd7ff" stroke-width="1.2" stroke-linecap="round"/>
-  <circle r="26" fill="url(#{uid}b)"/>
-  <path d="M-14 -22 q8 -10 20 -4 q-10 -2 -14 6 q-2 -4 -6 -2z M-22 -12 q2 -12 14 -14 q-8 6 -8 14z" fill="url(#{uid}m)"/>
-  <ellipse cx="-9" cy="2" rx="4.2" ry="5.4" fill="#1c1442"><animate attributeName="ry" {blink}/></ellipse>
-  <ellipse cx="9" cy="2" rx="4.2" ry="5.4" fill="#1c1442"><animate attributeName="ry" {blink}/></ellipse>
-  <circle cx="-7.4" cy="-.6" r="1.5" fill="#fff"><animate attributeName="opacity" {glint}/></circle>
-  <circle cx="10.6" cy="-.6" r="1.5" fill="#fff"><animate attributeName="opacity" {glint}/></circle>
-  <ellipse cx="-16" cy="11" rx="4" ry="2.2" fill="{PINK}" opacity=".45"/>
-  <ellipse cx="16" cy="11" rx="4" ry="2.2" fill="{PINK}" opacity=".45"/>
-  <path d="M-3 11 q3 3 6 0" stroke="#1c1442" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -5;0 0" dur="3.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+  {mao_art.body(uid, live=False, blink=True)}
+  <g fill="#fff4c4">
+    <path d="M40 -46 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"><animate attributeName="opacity" values=".15;1;.15" dur="2.4s" repeatCount="indefinite"/></path>
+    <path d="M-44 -6 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4z" fill="{CYAN}"><animate attributeName="opacity" values="1;.15;1" dur="3.1s" repeatCount="indefinite"/></path>
+  </g>
 </g>"""
 
 
@@ -200,11 +188,11 @@ def contributions():
 
 # ── banner ────────────────────────────────────────────────────────────────
 
-def lys_bubble():
-    lines = ["hi! I'm Lys.", "I live here.", "everything here is free.", "the code is open, too.", "throw me on the website!"]
+def mao_bubble():
+    lines = ["hi! I'm Mao.", "apprentice witch.", "I live in your browser.", "everything here is free.", "throw me on the website!"]
     size = 18
     widest = max(len(s) for s in lines) * size * 0.5 + 32
-    return bubble(lines, 1240 - widest, 30, 3 * len(lines), size=size, tail_x=1122)
+    return bubble(lines, 1240 - widest, 24, 3 * len(lines), size=size, tail_x=1150)
 
 
 def banner():
@@ -220,9 +208,9 @@ def banner():
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Alystria: AI characters with presence">
 <defs>
   <clipPath id="frame"><rect width="{W}" height="{H}" rx="26"/></clipPath>
-  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1230"/><stop offset=".55" stop-color="#152150"/><stop offset="1" stop-color="#2b3a78"/></linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0d36"/><stop offset=".55" stop-color="#14185a"/><stop offset="1" stop-color="#2a2f86"/></linearGradient>
   <radialGradient id="warm" cx=".78" cy="1.05" r=".7"><stop offset="0" stop-color="{PEACH}" stop-opacity=".35"/><stop offset="1" stop-color="{PEACH}" stop-opacity="0"/></radialGradient>
-  <radialGradient id="cool" cx=".05" cy="1" r=".6"><stop offset="0" stop-color="{VIOLET}" stop-opacity=".25"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cool" cx=".05" cy="1" r=".6"><stop offset="0" stop-color="{PINK}" stop-opacity=".22"/><stop offset="1" stop-color="{PINK}" stop-opacity="0"/></radialGradient>
   <radialGradient id="cloud"><stop offset="0" stop-color="#8d9ad8" stop-opacity=".35"/><stop offset="1" stop-color="#8d9ad8" stop-opacity="0"/></radialGradient>
   <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
   {iris_gradient("mane", 1100, 18)}
@@ -237,18 +225,18 @@ def banner():
   {stars(rng, 70, W, H, 210)}
   {"".join(clouds)}
   {mane(rng, 24, W, H, 0.9, 0.66, 96, "mane", "maneMask", amp=(10, 28))}
-  <text x="76" y="58" font-family="{MONO}" font-size="15" letter-spacing="1" fill="{MUTED}">game companions <tspan fill="{VIOLET}">✦</tspan> chess coaches <tspan fill="{VIOLET}">✦</tspan> desktop pets <tspan fill="{VIOLET}">✦</tspan> free &amp; open</text>
+  <text x="76" y="58" font-family="{MONO}" font-size="15" letter-spacing="1" fill="{MUTED}">a witch in your browser <tspan fill="{PEACH}">✦</tspan> game companions <tspan fill="{PEACH}">✦</tspan> chess coaches <tspan fill="{PEACH}">✦</tspan> free &amp; open</text>
   <text x="70" y="160" font-family="{SERIF}" font-size="112" letter-spacing="-3" fill="url(#word)">Alystria</text>
   <text x="76" y="208" font-family="{SERIF}" font-size="30" fill="{INK}">AI characters with <tspan font-style="italic" fill="{PEACH}">presence.</tspan></text>
-  <g transform="translate(1120 158)">{lys("ly", 1.3)}</g>
-  {lys_bubble()}
+  <g transform="translate(1150 166)">{mao("mo", 1.22)}</g>
+  {mao_bubble()}
 </g>
 <rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="25.5" fill="none" stroke="#bccdff" stroke-opacity=".16" stroke-width="1.5"/>
 </svg>"""
     (OUT / "banner.svg").write_text(svg, encoding="utf-8")
 
 
-# ── divider ───────────────────────────────────────────────────────────────
+# ── badges ───────────────────────────────────────────────────────────────
 
 def divider():
     rng = random.Random(21)
@@ -417,14 +405,14 @@ def card_pets():
 ICONS = {
     # simple glyphs drawn in a 24x24 box
     "website": '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/>',
-    "youtube": '<rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#141c48"/>',
+    "youtube": '<rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#141858"/>',
     "patreon": '<circle cx="14.5" cy="9.5" r="6.5" fill="currentColor"/><rect x="3" y="3" width="3.6" height="18" rx="1" fill="currentColor"/>',
-    "discord": '<path d="M4 6.5A3.5 3.5 0 0 1 7.5 3h9A3.5 3.5 0 0 1 20 6.5v7a3.5 3.5 0 0 1-3.5 3.5H11l-4.5 4v-4A3.5 3.5 0 0 1 4 13.5z" fill="currentColor"/><circle cx="9.3" cy="10" r="1.5" fill="#141c48"/><circle cx="14.7" cy="10" r="1.5" fill="#141c48"/>',
+    "discord": '<path d="M4 6.5A3.5 3.5 0 0 1 7.5 3h9A3.5 3.5 0 0 1 20 6.5v7a3.5 3.5 0 0 1-3.5 3.5H11l-4.5 4v-4A3.5 3.5 0 0 1 4 13.5z" fill="currentColor"/><circle cx="9.3" cy="10" r="1.5" fill="#141858"/><circle cx="14.7" cy="10" r="1.5" fill="#141858"/>',
     "contributions": "".join(
         f'<rect x="{2 + c * 7}" y="{3 + r * 7}" width="5.5" height="5.5" rx="1.4" fill="currentColor" opacity="{o}"/>'
         for r, row in enumerate([(".35", "1", ".6"), ("1", ".5", "1"), (".6", "1", ".35")]) for c, o in enumerate(row)
     ),
-    "linkedin": '<rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="currentColor"/><path d="M7 10v7M7 7v.01M11 17v-7m0 3.2c0-2 1.3-3.2 2.9-3.2 1.6 0 2.6 1 2.6 3.2V17" stroke="#141c48" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
+    "linkedin": '<rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="currentColor"/><path d="M7 10v7M7 7v.01M11 17v-7m0 3.2c0-2 1.3-3.2 2.9-3.2 1.6 0 2.6 1 2.6 3.2V17" stroke="#141858" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
 }
 
 
@@ -432,7 +420,7 @@ def badge(name, label, color, width=None):
     width = width or round(54 + len(label) * 10.6 + 22)
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 56" width="{width}" height="56" role="img" aria-label="{label}">
 <defs>{iris_gradient("bd", width * 2, 8)}</defs>
-<rect x="1.5" y="1.5" width="{width - 3}" height="53" rx="26.5" fill="#141c48"/>
+<rect x="1.5" y="1.5" width="{width - 3}" height="53" rx="26.5" fill="#141858"/>
 <rect x="1.5" y="1.5" width="{width - 3}" height="53" rx="26.5" fill="none" stroke="url(#bd)" stroke-width="2" stroke-opacity=".85"/>
 <g transform="translate(20 16)" color="{color}" style="color:{color}">{ICONS[name]}</g>
 <text x="54" y="35.5" font-family="{SANS}" font-size="20" font-weight="600" fill="{INK}">{label}</text>
