@@ -11,11 +11,8 @@ import os
 import random
 import subprocess
 import urllib.request
-import sys
+import base64
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import mao_art  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
 OUT.mkdir(exist_ok=True)
@@ -109,14 +106,19 @@ def mane(rng, n, w, h, base, rise, spread, grad, mask=None, amp=(14, 40)):
     return "".join(out)
 
 
-def mao(uid, scale=1.0):
-    """Mao, the Alystria mascot: bobs, blinks, sparkles. Centred on her face (0,0)."""
-    return f"""<g transform="scale({scale})">
-  <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -5;0 0" dur="3.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
-  {mao_art.body(uid, live=False, blink=True)}
+def mao(height=238):
+    """Mao, the real Live2D model (a render of her in tools/mao-full.webp), bobbing gently, with sparkles."""
+    raw = (Path(__file__).resolve().parent / "mao-full.webp").read_bytes()
+    w, h = 277, 480  # pixel size of the render
+    width = round(height * w / h)
+    uri = base64.b64encode(raw).decode()
+    return f"""<g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+  <ellipse cx="0" cy="{height - 6}" rx="{width * 0.42:.0f}" ry="6" fill="#05061c" opacity=".35"/>
+  <image href="data:image/webp;base64,{uri}" x="{-width / 2:.0f}" y="0" width="{width}" height="{height}"/>
   <g fill="#fff4c4">
-    <path d="M40 -46 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"><animate attributeName="opacity" values=".15;1;.15" dur="2.4s" repeatCount="indefinite"/></path>
-    <path d="M-44 -6 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4z" fill="{CYAN}"><animate attributeName="opacity" values="1;.15;1" dur="3.1s" repeatCount="indefinite"/></path>
+    <path d="M{width * 0.5 + 14:.0f} 38 l2.2 5.6 5.6 2.2 -5.6 2.2 -2.2 5.6 -2.2 -5.6 -5.6 -2.2 5.6 -2.2z"><animate attributeName="opacity" values=".15;1;.15" dur="2.4s" repeatCount="indefinite"/></path>
+    <path d="M{-width * 0.5 - 16:.0f} 96 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="{CYAN}"><animate attributeName="opacity" values="1;.15;1" dur="3.1s" repeatCount="indefinite"/></path>
   </g>
 </g>"""
 
@@ -131,7 +133,7 @@ def cycle_opacity(i, n, dur, fade=0.03):
     return f'<animate attributeName="opacity" values="{";".join(vals)}" keyTimes="{";".join(f"{k:.4f}" for k in keys)}" dur="{dur}s" repeatCount="indefinite"/>'
 
 
-def bubble(lines, x, y, dur, size=17, pad=16, tail_x=None, char_w=0.5):
+def bubble(lines, x, y, dur, size=17, pad=16, tail_x=None, char_w=0.5, tail_side="down"):
     """A speech bubble that resizes around each line as the text cycles. (x, y) is its top-left at the widest line."""
     h = size + pad * 1.3
     widths = [len(s) * size * char_w + pad * 2 for s in lines]
@@ -147,7 +149,8 @@ def bubble(lines, x, y, dur, size=17, pad=16, tail_x=None, char_w=0.5):
         f'<rect x="{f(right - widths[0])}" y="{f(y)}" width="{f(widths[0])}" height="{f(h)}" rx="{f(h / 2)}" fill="#fbf9ff">'
         f'<animate attributeName="x" values="{xs}" keyTimes="{kt}" calcMode="discrete" dur="{dur}s" repeatCount="indefinite"/>'
         f'<animate attributeName="width" values="{ws}" keyTimes="{kt}" calcMode="discrete" dur="{dur}s" repeatCount="indefinite"/></rect>',
-        f'<path d="M{f(tx - 7)} {f(y + h - 1)} l7 9 l7 -9z" fill="#fbf9ff"/>',
+        (f'<path d="M{f(right - 1)} {f(y + h / 2 - 7)} l10 7 l-10 7z" fill="#fbf9ff"/>' if tail_side == "right"
+         else f'<path d="M{f(tx - 7)} {f(y + h - 1)} l7 9 l7 -9z" fill="#fbf9ff"/>'),
     ]
     for i, s in enumerate(lines):
         out.append(f'<text x="{f(right - widths[i] / 2)}" y="{f(y + h / 2 + size * 0.36)}" opacity="0">{s}{cycle_opacity(i, n, dur)}</text>')
@@ -192,7 +195,7 @@ def mao_bubble():
     lines = ["hi! I'm Mao.", "apprentice witch.", "I live in your browser.", "everything here is free.", "throw me on the website!"]
     size = 18
     widest = max(len(s) for s in lines) * size * 0.5 + 32
-    return bubble(lines, 1240 - widest, 24, 3 * len(lines), size=size, tail_x=1150)
+    return bubble(lines, 1050 - widest, 30, 3 * len(lines), size=size, tail_side="right")
 
 
 def banner():
@@ -228,7 +231,7 @@ def banner():
   <text x="76" y="58" font-family="{MONO}" font-size="15" letter-spacing="1" fill="{MUTED}">a witch in your browser <tspan fill="{PEACH}">✦</tspan> game companions <tspan fill="{PEACH}">✦</tspan> chess coaches <tspan fill="{PEACH}">✦</tspan> free &amp; open</text>
   <text x="70" y="160" font-family="{SERIF}" font-size="112" letter-spacing="-3" fill="url(#word)">Alystria</text>
   <text x="76" y="208" font-family="{SERIF}" font-size="30" fill="{INK}">AI characters with <tspan font-style="italic" fill="{PEACH}">presence.</tspan></text>
-  <g transform="translate(1150 166)">{mao("mo", 1.22)}</g>
+  <g transform="translate(1148 6)">{mao(240)}</g>
   {mao_bubble()}
 </g>
 <rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="25.5" fill="none" stroke="#bccdff" stroke-opacity=".16" stroke-width="1.5"/>
