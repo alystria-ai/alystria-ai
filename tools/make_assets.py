@@ -228,7 +228,7 @@ def banner():
   {stars(rng, 70, W, H, 210)}
   {"".join(clouds)}
   {mane(rng, 24, W, H, 0.9, 0.66, 96, "mane", "maneMask", amp=(10, 28))}
-  <text x="76" y="58" font-family="{MONO}" font-size="15" letter-spacing="1" fill="{MUTED}">a witch in your browser <tspan fill="{PEACH}">✦</tspan> game companions <tspan fill="{PEACH}">✦</tspan> chess coaches <tspan fill="{PEACH}">✦</tspan> free &amp; open</text>
+  <text x="76" y="58" font-family="{MONO}" font-size="15" letter-spacing="1" fill="{MUTED}">a witch in your browser <tspan fill="{PEACH}">✦</tspan> game companions <tspan fill="{PEACH}">✦</tspan> chess coaches <tspan fill="{PEACH}">✦</tspan> all free</text>
   <text x="70" y="160" font-family="{SERIF}" font-size="112" letter-spacing="-3" fill="url(#word)">Alystria</text>
   <text x="76" y="208" font-family="{SERIF}" font-size="30" fill="{INK}">AI characters with <tspan font-style="italic" fill="{PEACH}">presence.</tspan></text>
   <g transform="translate(1138 6)">{mao(340)}</g>

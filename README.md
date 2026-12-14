@@ -6,10 +6,10 @@
 
 <div align="center">
 
-<a href="https://alystria-ai.github.io/"><img src="assets/banner.svg" width="100%" alt="Alystria: AI characters with presence. Mao, an apprentice witch, says hi. A witch in your browser, game companions and chess coaches. Free and open." /></a>
+<a href="https://alystria-ai.github.io/"><img src="assets/banner.svg" width="100%" alt="Alystria: AI characters with presence. Mao, an apprentice witch, says hi. A witch in your browser, game companions and chess coaches. All free." /></a>
 
 <a href="https://alystria-ai.github.io/"><img src="assets/badge-website.svg" height="36" alt="Website" /></a>&nbsp;&nbsp;<a href="https://www.youtube.com/@AlystriaAI"><img src="assets/badge-youtube.svg" height="36" alt="YouTube" /></a>&nbsp;&nbsp;<a href="https://www.patreon.com/cw/AlystriaAI"><img src="assets/badge-patreon.svg" height="36" alt="Patreon" /></a>&nbsp;&nbsp;<a href="https://discord.gg/MYHSUegND7"><img src="assets/badge-discord.svg" height="36" alt="Discord" /></a>&nbsp;&nbsp;<a href="https://github.com/alystria-ai"><img src="assets/badge-contributions.svg" height="36" alt="Contributions in the last year" /></a>
 
-<sub>Characters that listen, talk back in their own voice and remember you. Made by one person, released for free, code you can read.</sub>
+<sub>Characters that listen, talk back in their own voice and remember you. Made by one person and released for free.</sub>
 
 </div>
