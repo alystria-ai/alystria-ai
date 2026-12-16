@@ -415,6 +415,7 @@ ICONS = {
         f'<rect x="{2 + c * 7}" y="{3 + r * 7}" width="5.5" height="5.5" rx="1.4" fill="currentColor" opacity="{o}"/>'
         for r, row in enumerate([(".35", "1", ".6"), ("1", ".5", "1"), (".6", "1", ".35")]) for c, o in enumerate(row)
     ),
+    "nexus": '<path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" fill="currentColor"/><path d="M8.5 15.5v-7l7 7v-7" stroke="#141858" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
     "linkedin": '<rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="currentColor"/><path d="M7 10v7M7 7v.01M11 17v-7m0 3.2c0-2 1.3-3.2 2.9-3.2 1.6 0 2.6 1 2.6 3.2V17" stroke="#141858" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
 }
 
@@ -437,6 +438,7 @@ if __name__ == "__main__":
     badge("youtube", "YouTube", "#ff6b8b", 150)
     badge("patreon", "Patreon", PEACH, 146)
     badge("discord", "Discord", VIOLET, 146)
+    badge("nexus", "Nexus Mods", "#f7a14b", 180)
     n = contributions()
     if n:
         badge("contributions", f"{n:,} contributions", "#56d364")
